@@ -89,6 +89,26 @@ where:
 - :code:`<your_snowflake_url>` is optional. Set it when your Snowflake URL is not in the format of :code:`account.snowflakecomputing.com`.
 - :code:`<CLOUD_PROVIDER>` is the cloud platform of your Snowflake account. (:code:`AWS`, :code:`AZURE` or :code:`GCP`).
 
+GitHub Actions integration tests use secrets in the ``snowflake-test`` GitHub
+environment instead of the encrypted files. For each of ``AWS``, ``AZURE``
+and ``GCP``, add:
+
+- ``SNOWFLAKE_TEST_PARAMETERS_<provider>``: the corresponding complete
+  ``parameters_<provider>_capi.json`` content, including its
+  ``testconnection`` object. ``SNOWFLAKE_TEST_ACCOUNT`` and
+  ``SNOWFLAKE_TEST_USER`` are required. The workflow supplies the cloud
+  provider and creates a test-specific schema.
+- ``SNOWFLAKE_TEST_PRIVATE_KEY_<provider>``: the corresponding decrypted
+  PKCS#8 private key in PEM format. The existing
+  ``SNOWFLAKE_TEST_PRIVATE_KEY_PWD`` parameter is used if the key is encrypted.
+  The key secret may be omitted only when the parameters include
+  ``SNOWFLAKE_TEST_PASSWORD`` for password authentication.
+
+The private key is written to a temporary file for the duration of the test.
+Secrets are unavailable to workflows triggered by pull requests from forks.
+Jenkins, including its separate authentication tests, still uses the legacy
+GPG files and ``PARAMETERS_SECRET`` until its credentials are migrated.
+
 Proxy
 ^^^^^^^^^^
 

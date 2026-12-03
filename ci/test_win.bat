@@ -14,11 +14,12 @@ if %ERRORLEVEL% NEQ 0 goto :error
 set libsnowflakeclient_build_script="%scriptdir%..\scripts\build_libsnowflakeclient.bat"
 set env_script="%scriptdir%..\scripts\env.bat"
 
-call %utils_script% :set_parameters
-if %ERRORLEVEL% NEQ 0 goto :error
-
-call %env_script%
-if %ERRORLEVEL% NEQ 0 goto :error
+if not defined GITHUB_ACTIONS (
+    call %utils_script% :set_parameters
+    if ERRORLEVEL 1 goto :error
+    call %env_script%
+    if ERRORLEVEL 1 goto :error
+)
 
 echo === setting test schema
 if defined JENKINS_URL (

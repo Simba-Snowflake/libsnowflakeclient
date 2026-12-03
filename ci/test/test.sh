@@ -16,8 +16,10 @@ if [ "$(uname)" == "Linux" ]; then
 fi
 
 init_git_variables
-set_parameters $CLOUD_PROVIDER
-source $SCRIPTS_DIR/env.sh
+if [[ -z "$GITHUB_ACTIONS" ]]; then
+    set_parameters "$CLOUD_PROVIDER"
+    source "$SCRIPTS_DIR/env.sh"
+fi
 
 CLIENT_CODE_COVERAGE=${CLIENT_CODE_COVERAGE:-0}
 
