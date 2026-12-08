@@ -38,6 +38,10 @@ else
 fi
 echo $TEST_IMAGE_NAME
 docker pull "${TEST_IMAGE_NAME}"
+test_command=(/mnt/host/ci/test/test.sh)
+if [[ -n "$GITHUB_ACTIONS" ]]; then
+    test_command=(python3 /mnt/host/scripts/run_with_test_secrets.py "${test_command[@]}")
+fi
 docker run \
         -v $(cd $THIS_DIR/.. && pwd):/mnt/host \
         -v $WORKSPACE:/mnt/workspace \
@@ -52,6 +56,8 @@ docker run \
         -e BUILD_NUMBER \
         -e JENKINS_HOME \
         -e PARAMETERS_SECRET \
+        -e TEST_CONNECTION_JSON \
+        -e TEST_PRIVATE_KEY \
         -e AWS_ACCESS_KEY_ID \
         -e AWS_SECRET_ACCESS_KEY \
         -e GITHUB_ACTIONS \
@@ -60,4 +66,4 @@ docker run \
         -e CLIENT_CODE_COVERAGE \
         -w /mnt/host \
         "${TEST_IMAGE_NAME}" \
-        "/mnt/host/ci/test/test.sh"
+        "${test_command[@]}"

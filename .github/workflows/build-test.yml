@@ -21,6 +21,7 @@ jobs:
     build-test-mock:
         name: Build-Test-Mock
         runs-on: ubuntu-latest
+        environment: snowflake-test
         strategy:
           fail-fast: false
           matrix:
@@ -49,12 +50,14 @@ jobs:
             env:
               BUILD_TYPE: ${{ matrix.build_type }}
               CLOUD_PROVIDER: 'AWS'
-              PARAMETERS_SECRET: ${{ secrets.PARAMETERS_SECRET }}
+              TEST_CONNECTION_JSON: ${{ secrets.SNOWFLAKE_TEST_PARAMETERS_AWS }}
+              TEST_PRIVATE_KEY: ${{ secrets.SNOWFLAKE_TEST_PRIVATE_KEY_AWS }}
             run: ci/test_linux.sh
 
     build-test-linux:
         name: Build-Test-Linux
         runs-on: ubuntu-latest
+        environment: snowflake-test
         strategy:
             fail-fast: false
             matrix:
@@ -90,12 +93,14 @@ jobs:
               env:
                   BUILD_TYPE: ${{ matrix.build_type }}
                   CLOUD_PROVIDER: ${{ matrix.cloud_provider }}
-                  PARAMETERS_SECRET: ${{ secrets.PARAMETERS_SECRET }}
+                  TEST_CONNECTION_JSON: ${{ secrets[format('SNOWFLAKE_TEST_PARAMETERS_{0}', matrix.cloud_provider)] }}
+                  TEST_PRIVATE_KEY: ${{ secrets[format('SNOWFLAKE_TEST_PRIVATE_KEY_{0}', matrix.cloud_provider)] }}
               run: ci/test_linux.sh
 
     build-test-win-vs2022:
         name: Build-Test-Win-vs2022
         runs-on: windows-2022
+        environment: snowflake-test
         strategy:
             fail-fast: false
             matrix:
@@ -154,11 +159,13 @@ jobs:
                   BUILD_TYPE: ${{ matrix.build_type }}
                   VS_VERSION: ${{ matrix.vs_version }}
                   CLOUD_PROVIDER: ${{ matrix.cloud_provider }}
-                  PARAMETERS_SECRET: ${{ secrets.PARAMETERS_SECRET }}
-              run: ci\test_win.bat
+                  TEST_CONNECTION_JSON: ${{ secrets[format('SNOWFLAKE_TEST_PARAMETERS_{0}', matrix.cloud_provider)] }}
+                  TEST_PRIVATE_KEY: ${{ secrets[format('SNOWFLAKE_TEST_PRIVATE_KEY_{0}', matrix.cloud_provider)] }}
+              run: python scripts\run_with_test_secrets.py ci\test_win.bat
     build-test-mac:
         name: Build-Test-Mac
         runs-on: macos-15
+        environment: snowflake-test
         strategy:
             fail-fast: false
             matrix:
@@ -200,11 +207,13 @@ jobs:
               env:
                   BUILD_TYPE: ${{ matrix.build_type }}
                   CLOUD_PROVIDER: ${{ matrix.cloud_provider }}
-                  PARAMETERS_SECRET: ${{ secrets.PARAMETERS_SECRET }}
-              run: ci/test_mac.sh
+                  TEST_CONNECTION_JSON: ${{ secrets[format('SNOWFLAKE_TEST_PARAMETERS_{0}', matrix.cloud_provider)] }}
+                  TEST_PRIVATE_KEY: ${{ secrets[format('SNOWFLAKE_TEST_PRIVATE_KEY_{0}', matrix.cloud_provider)] }}
+              run: python3 scripts/run_with_test_secrets.py ci/test_mac.sh
     build-test-codecov-aws:
         name: Build-Test-CodeCov-Linux-AWS
         runs-on: ubuntu-latest
+        environment: snowflake-test
         strategy:
             fail-fast: false
             matrix:
@@ -234,7 +243,8 @@ jobs:
                   BUILD_TYPE: ${{ matrix.build_type }}
                   CLIENT_CODE_COVERAGE: 1
                   CLOUD_PROVIDER: AWS
-                  PARAMETERS_SECRET: ${{ secrets.PARAMETERS_SECRET }}
+                  TEST_CONNECTION_JSON: ${{ secrets.SNOWFLAKE_TEST_PARAMETERS_AWS }}
+                  TEST_PRIVATE_KEY: ${{ secrets.SNOWFLAKE_TEST_PRIVATE_KEY_AWS }}
               run: ci/test_linux.sh
             - name: Upload coverage artifact
               if: ${{ !cancelled() && github.repository_owner != 'snowflakedb' }}
@@ -252,6 +262,7 @@ jobs:
     build-test-codecov-azure:
         name: Build-Test-CodeCov-Linux-AZURE
         runs-on: ubuntu-latest
+        environment: snowflake-test
         strategy:
             fail-fast: false
             matrix:
@@ -281,7 +292,8 @@ jobs:
                   BUILD_TYPE: ${{ matrix.build_type }}
                   CLIENT_CODE_COVERAGE: 1
                   CLOUD_PROVIDER: AZURE
-                  PARAMETERS_SECRET: ${{ secrets.PARAMETERS_SECRET }}
+                  TEST_CONNECTION_JSON: ${{ secrets.SNOWFLAKE_TEST_PARAMETERS_AZURE }}
+                  TEST_PRIVATE_KEY: ${{ secrets.SNOWFLAKE_TEST_PRIVATE_KEY_AZURE }}
               run: ci/test_linux.sh
             - name: Upload coverage artifact
               if: ${{ !cancelled() && github.repository_owner != 'snowflakedb' }}
@@ -299,6 +311,7 @@ jobs:
     build-test-codecov-gcp:
         name: Build-Test-CodeCov-Linux-GCP
         runs-on: ubuntu-latest
+        environment: snowflake-test
         strategy:
             fail-fast: false
             matrix:
@@ -328,7 +341,8 @@ jobs:
                   BUILD_TYPE: ${{ matrix.build_type }}
                   CLIENT_CODE_COVERAGE: 1
                   CLOUD_PROVIDER: GCP
-                  PARAMETERS_SECRET: ${{ secrets.PARAMETERS_SECRET }}
+                  TEST_CONNECTION_JSON: ${{ secrets.SNOWFLAKE_TEST_PARAMETERS_GCP }}
+                  TEST_PRIVATE_KEY: ${{ secrets.SNOWFLAKE_TEST_PRIVATE_KEY_GCP }}
               run: ci/test_linux.sh
             - name: Upload coverage artifact
               if: ${{ !cancelled() && github.repository_owner != 'snowflakedb' }}
