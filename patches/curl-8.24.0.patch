@@ -1,5 +1,5 @@
 diff --git a/deps/curl/CMakeLists.txt b/deps/curl/CMakeLists.txt
-index c0d5724ec4..410f15d883 100644
+index a7a452bc6e..15da6f196b 100644
 --- a/deps/curl/CMakeLists.txt
 +++ b/deps/curl/CMakeLists.txt
 @@ -236,6 +236,7 @@ if(WIN32)
@@ -10,7 +10,7 @@ index c0d5724ec4..410f15d883 100644
  elseif(DOS)
    set(BUILD_SHARED_LIBS OFF)
    set(BUILD_STATIC_LIBS ON)
-@@ -959,6 +960,9 @@ if(CURL_DEFAULT_SSL_BACKEND AND NOT _valid_default_ssl_backend)
+@@ -1009,6 +1010,9 @@ if(CURL_DEFAULT_SSL_BACKEND AND NOT _valid_default_ssl_backend)
    message(FATAL_ERROR "CURL_DEFAULT_SSL_BACKEND '${CURL_DEFAULT_SSL_BACKEND}' not enabled.")
  endif()
  
@@ -20,7 +20,7 @@ index c0d5724ec4..410f15d883 100644
  # Keep ZLIB detection after TLS detection,
  # and before calling curl_openssl_check_exists().
  
-@@ -1830,6 +1834,7 @@ include(CMake/OtherTests.cmake)
+@@ -1883,6 +1887,7 @@ include(CMake/OtherTests.cmake)
  set_property(DIRECTORY APPEND PROPERTY COMPILE_DEFINITIONS "HAVE_CONFIG_H")
  
  if(WIN32)
@@ -29,7 +29,7 @@ index c0d5724ec4..410f15d883 100644
    if(NOT WINDOWS_STORE)
      list(APPEND CURL_NETWORK_AND_TIME_LIBS "iphlpapi")  # for if_nametoindex()
 diff --git a/deps/curl/include/curl/curl.h b/deps/curl/include/curl/curl.h
-index ccc9a09ac8..ac7a0018a8 100644
+index 305088975e..3a1abd0bde 100644
 --- a/deps/curl/include/curl/curl.h
 +++ b/deps/curl/include/curl/curl.h
 @@ -111,6 +111,9 @@ extern "C" {
@@ -81,7 +81,7 @@ index ccc9a09ac8..ac7a0018a8 100644
  } CURLoption;
  
 diff --git a/deps/curl/lib/CMakeLists.txt b/deps/curl/lib/CMakeLists.txt
-index c202a6c6d7..54b5fb6c89 100644
+index 59b5409f51..f1f5b86a94 100644
 --- a/deps/curl/lib/CMakeLists.txt
 +++ b/deps/curl/lib/CMakeLists.txt
 @@ -153,6 +153,7 @@ if(BUILD_STATIC_LIBS)
@@ -129,12 +129,12 @@ index c202a6c6d7..54b5fb6c89 100644
  
  if(BUILD_SHARED_LIBS)
 diff --git a/deps/curl/lib/Makefile.in b/deps/curl/lib/Makefile.in
-index aa37eb947d..24585601a2 100644
+index 9f8ff4d2b2..18c5ae78b0 100644
 --- a/deps/curl/lib/Makefile.in
 +++ b/deps/curl/lib/Makefile.in
-@@ -302,7 +302,9 @@ am__libcurl_la_SOURCES_DIST = altsvc.c amigaos.c api.c bufq.c bufref.c \
- 	curlx/nonblock.h curlx/snprintf.h curlx/strcopy.h \
- 	curlx/strdup.h curlx/strerr.h curlx/strparse.h \
+@@ -301,7 +301,9 @@ am__libcurl_la_SOURCES_DIST = altsvc.c amigaos.c api.c bufq.c bufref.c \
+ 	curlx/multibyte.h curlx/nonblock.h curlx/snprintf.h \
+ 	curlx/strcopy.h curlx/strdup.h curlx/strerr.h curlx/strparse.h \
  	curlx/timediff.h curlx/timeval.h curlx/version_win32.h \
 -	curlx/wait.h curlx/warnless.h curlx/winapi.h libcurl.rc
 +	curlx/wait.h curlx/warnless.h curlx/winapi.h libcurl.rc \
@@ -143,7 +143,7 @@ index aa37eb947d..24585601a2 100644
  am__objects_1 = libcurl_la-altsvc.lo libcurl_la-amigaos.lo \
  	libcurl_la-api.lo libcurl_la-bufq.lo libcurl_la-bufref.lo \
  	libcurl_la-cf-h1-proxy.lo libcurl_la-cf-h2-proxy.lo \
-@@ -380,7 +382,8 @@ am__objects_4 = vtls/libcurl_la-apple.lo \
+@@ -378,7 +380,8 @@ am__objects_4 = vtls/libcurl_la-apple.lo \
  	vtls/libcurl_la-schannel_verify.lo vtls/libcurl_la-vtls.lo \
  	vtls/libcurl_la-vtls_config.lo vtls/libcurl_la-vtls_scache.lo \
  	vtls/libcurl_la-vtls_spack.lo vtls/libcurl_la-wolfssl.lo \
@@ -153,9 +153,9 @@ index aa37eb947d..24585601a2 100644
  am__objects_5 = vquic/libcurl_la-capsule.lo \
  	vquic/libcurl_la-cf-capsule.lo vquic/libcurl_la-cf-ngtcp2.lo \
  	vquic/libcurl_la-cf-ngtcp2-cmn.lo \
-@@ -510,7 +513,9 @@ am__libcurlu_la_SOURCES_DIST = altsvc.c amigaos.c api.c bufq.c \
- 	curlx/nonblock.h curlx/snprintf.h curlx/strcopy.h \
- 	curlx/strdup.h curlx/strerr.h curlx/strparse.h \
+@@ -507,7 +510,9 @@ am__libcurlu_la_SOURCES_DIST = altsvc.c amigaos.c api.c bufq.c \
+ 	curlx/multibyte.h curlx/nonblock.h curlx/snprintf.h \
+ 	curlx/strcopy.h curlx/strdup.h curlx/strerr.h curlx/strparse.h \
  	curlx/timediff.h curlx/timeval.h curlx/version_win32.h \
 -	curlx/wait.h curlx/warnless.h curlx/winapi.h
 +	curlx/wait.h curlx/warnless.h curlx/winapi.h \
@@ -164,7 +164,7 @@ index aa37eb947d..24585601a2 100644
  am__objects_14 = libcurlu_la-altsvc.lo libcurlu_la-amigaos.lo \
  	libcurlu_la-api.lo libcurlu_la-bufq.lo libcurlu_la-bufref.lo \
  	libcurlu_la-cf-h1-proxy.lo libcurlu_la-cf-h2-proxy.lo \
-@@ -569,7 +574,9 @@ am__objects_14 = libcurlu_la-altsvc.lo libcurlu_la-amigaos.lo \
+@@ -566,7 +571,9 @@ am__objects_14 = libcurlu_la-altsvc.lo libcurlu_la-amigaos.lo \
  	libcurlu_la-u32_ptrset.lo libcurlu_la-uint-bset.lo \
  	libcurlu_la-uint-spbset.lo libcurlu_la-uint-table.lo \
  	libcurlu_la-url.lo libcurlu_la-urlapi.lo \
@@ -175,7 +175,7 @@ index aa37eb947d..24585601a2 100644
  am__objects_15 = vauth/libcurlu_la-cleartext.lo \
  	vauth/libcurlu_la-cram.lo vauth/libcurlu_la-digest.lo \
  	vauth/libcurlu_la-digest_sspi.lo vauth/libcurlu_la-gsasl.lo \
-@@ -1011,6 +1018,9 @@ am__depfiles_remade = ./$(DEPDIR)/libcurl_la-altsvc.Plo \
+@@ -1005,6 +1012,9 @@ am__depfiles_remade = ./$(DEPDIR)/libcurl_la-altsvc.Plo \
  	vtls/$(DEPDIR)/libcurl_la-rustls.Plo \
  	vtls/$(DEPDIR)/libcurl_la-schannel.Plo \
  	vtls/$(DEPDIR)/libcurl_la-schannel_verify.Plo \
@@ -185,7 +185,7 @@ index aa37eb947d..24585601a2 100644
  	vtls/$(DEPDIR)/libcurl_la-vtls.Plo \
  	vtls/$(DEPDIR)/libcurl_la-vtls_config.Plo \
  	vtls/$(DEPDIR)/libcurl_la-vtls_scache.Plo \
-@@ -1027,6 +1037,9 @@ am__depfiles_remade = ./$(DEPDIR)/libcurl_la-altsvc.Plo \
+@@ -1021,6 +1031,9 @@ am__depfiles_remade = ./$(DEPDIR)/libcurl_la-altsvc.Plo \
  	vtls/$(DEPDIR)/libcurlu_la-rustls.Plo \
  	vtls/$(DEPDIR)/libcurlu_la-schannel.Plo \
  	vtls/$(DEPDIR)/libcurlu_la-schannel_verify.Plo \
@@ -195,7 +195,7 @@ index aa37eb947d..24585601a2 100644
  	vtls/$(DEPDIR)/libcurlu_la-vtls.Plo \
  	vtls/$(DEPDIR)/libcurlu_la-vtls_config.Plo \
  	vtls/$(DEPDIR)/libcurlu_la-vtls_scache.Plo \
-@@ -1378,7 +1391,10 @@ LIB_VTLS_CFILES = \
+@@ -1370,7 +1383,10 @@ LIB_VTLS_CFILES = \
    vtls/vtls_scache.c        \
    vtls/vtls_spack.c         \
    vtls/wolfssl.c            \
@@ -207,7 +207,7 @@ index aa37eb947d..24585601a2 100644
  
  LIB_VTLS_HFILES = \
    vtls/apple.h              \
-@@ -1397,7 +1413,10 @@ LIB_VTLS_HFILES = \
+@@ -1389,7 +1405,10 @@ LIB_VTLS_HFILES = \
    vtls/vtls_scache.h        \
    vtls/vtls_spack.h         \
    vtls/wolfssl.h            \
@@ -219,7 +219,7 @@ index aa37eb947d..24585601a2 100644
  
  LIB_VQUIC_CFILES = \
    vquic/capsule.c           \
-@@ -1963,6 +1982,12 @@ vtls/libcurl_la-wolfssl.lo: vtls/$(am__dirstamp) \
+@@ -1951,6 +1970,12 @@ vtls/libcurl_la-wolfssl.lo: vtls/$(am__dirstamp) \
  	vtls/$(DEPDIR)/$(am__dirstamp)
  vtls/libcurl_la-x509asn1.lo: vtls/$(am__dirstamp) \
  	vtls/$(DEPDIR)/$(am__dirstamp)
@@ -232,7 +232,7 @@ index aa37eb947d..24585601a2 100644
  vquic/$(am__dirstamp):
  	@$(MKDIR_P) vquic
  	@: > vquic/$(am__dirstamp)
-@@ -2122,6 +2147,12 @@ vtls/libcurlu_la-wolfssl.lo: vtls/$(am__dirstamp) \
+@@ -2108,6 +2133,12 @@ vtls/libcurlu_la-wolfssl.lo: vtls/$(am__dirstamp) \
  	vtls/$(DEPDIR)/$(am__dirstamp)
  vtls/libcurlu_la-x509asn1.lo: vtls/$(am__dirstamp) \
  	vtls/$(DEPDIR)/$(am__dirstamp)
@@ -245,7 +245,7 @@ index aa37eb947d..24585601a2 100644
  vquic/libcurlu_la-capsule.lo: vquic/$(am__dirstamp) \
  	vquic/$(DEPDIR)/$(am__dirstamp)
  vquic/libcurlu_la-cf-capsule.lo: vquic/$(am__dirstamp) \
-@@ -2573,6 +2604,9 @@ distclean-compile:
+@@ -2557,6 +2588,9 @@ distclean-compile:
  @AMDEP_TRUE@@am__include@ @am__quote@vtls/$(DEPDIR)/libcurl_la-keylog.Plo@am__quote@ # am--include-marker
  @AMDEP_TRUE@@am__include@ @am__quote@vtls/$(DEPDIR)/libcurl_la-mbedtls.Plo@am__quote@ # am--include-marker
  @AMDEP_TRUE@@am__include@ @am__quote@vtls/$(DEPDIR)/libcurl_la-openssl.Plo@am__quote@ # am--include-marker
@@ -255,7 +255,7 @@ index aa37eb947d..24585601a2 100644
  @AMDEP_TRUE@@am__include@ @am__quote@vtls/$(DEPDIR)/libcurl_la-rustls.Plo@am__quote@ # am--include-marker
  @AMDEP_TRUE@@am__include@ @am__quote@vtls/$(DEPDIR)/libcurl_la-schannel.Plo@am__quote@ # am--include-marker
  @AMDEP_TRUE@@am__include@ @am__quote@vtls/$(DEPDIR)/libcurl_la-schannel_verify.Plo@am__quote@ # am--include-marker
-@@ -2589,6 +2623,9 @@ distclean-compile:
+@@ -2573,6 +2607,9 @@ distclean-compile:
  @AMDEP_TRUE@@am__include@ @am__quote@vtls/$(DEPDIR)/libcurlu_la-keylog.Plo@am__quote@ # am--include-marker
  @AMDEP_TRUE@@am__include@ @am__quote@vtls/$(DEPDIR)/libcurlu_la-mbedtls.Plo@am__quote@ # am--include-marker
  @AMDEP_TRUE@@am__include@ @am__quote@vtls/$(DEPDIR)/libcurlu_la-openssl.Plo@am__quote@ # am--include-marker
@@ -265,7 +265,7 @@ index aa37eb947d..24585601a2 100644
  @AMDEP_TRUE@@am__include@ @am__quote@vtls/$(DEPDIR)/libcurlu_la-rustls.Plo@am__quote@ # am--include-marker
  @AMDEP_TRUE@@am__include@ @am__quote@vtls/$(DEPDIR)/libcurlu_la-schannel.Plo@am__quote@ # am--include-marker
  @AMDEP_TRUE@@am__include@ @am__quote@vtls/$(DEPDIR)/libcurlu_la-schannel_verify.Plo@am__quote@ # am--include-marker
-@@ -3784,6 +3821,27 @@ vtls/libcurl_la-x509asn1.lo: vtls/x509asn1.c
+@@ -3747,6 +3784,27 @@ vtls/libcurl_la-x509asn1.lo: vtls/x509asn1.c
  @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
  @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libcurl_la_CPPFLAGS) $(CPPFLAGS) $(libcurl_la_CFLAGS) $(CFLAGS) -c -o vtls/libcurl_la-x509asn1.lo `test -f 'vtls/x509asn1.c' || echo '$(srcdir)/'`vtls/x509asn1.c
  
@@ -293,7 +293,7 @@ index aa37eb947d..24585601a2 100644
  vquic/libcurl_la-capsule.lo: vquic/capsule.c
  @am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libcurl_la_CPPFLAGS) $(CPPFLAGS) $(libcurl_la_CFLAGS) $(CFLAGS) -MT vquic/libcurl_la-capsule.lo -MD -MP -MF vquic/$(DEPDIR)/libcurl_la-capsule.Tpo -c -o vquic/libcurl_la-capsule.lo `test -f 'vquic/capsule.c' || echo '$(srcdir)/'`vquic/capsule.c
  @am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) vquic/$(DEPDIR)/libcurl_la-capsule.Tpo vquic/$(DEPDIR)/libcurl_la-capsule.Plo
-@@ -5163,6 +5221,27 @@ vtls/libcurlu_la-x509asn1.lo: vtls/x509asn1.c
+@@ -5112,6 +5170,27 @@ vtls/libcurlu_la-x509asn1.lo: vtls/x509asn1.c
  @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
  @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libcurlu_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o vtls/libcurlu_la-x509asn1.lo `test -f 'vtls/x509asn1.c' || echo '$(srcdir)/'`vtls/x509asn1.c
  
@@ -321,7 +321,7 @@ index aa37eb947d..24585601a2 100644
  vquic/libcurlu_la-capsule.lo: vquic/capsule.c
  @am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libcurlu_la_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT vquic/libcurlu_la-capsule.lo -MD -MP -MF vquic/$(DEPDIR)/libcurlu_la-capsule.Tpo -c -o vquic/libcurlu_la-capsule.lo `test -f 'vquic/capsule.c' || echo '$(srcdir)/'`vquic/capsule.c
  @am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) vquic/$(DEPDIR)/libcurlu_la-capsule.Tpo vquic/$(DEPDIR)/libcurlu_la-capsule.Plo
-@@ -6427,7 +6506,9 @@ uninstall-am: uninstall-libLTLIBRARIES
+@@ -6375,7 +6454,9 @@ uninstall-am: uninstall-libLTLIBRARIES
  @HAVE_WINDRES_TRUE@@USE_CPPFLAG_CURL_STATICLIB_FALSE@$(LIB_RCFILES): $(top_srcdir)/include/curl/curlver.h
  
  checksrc:
@@ -333,10 +333,10 @@ index aa37eb947d..24585601a2 100644
  all-local: $(CHECKSOURCES)
  
 diff --git a/deps/curl/lib/Makefile.inc b/deps/curl/lib/Makefile.inc
-index d48a2b977e..b3b7d20c44 100644
+index a68396501d..3782ff627f 100644
 --- a/deps/curl/lib/Makefile.inc
 +++ b/deps/curl/lib/Makefile.inc
-@@ -120,7 +120,10 @@ LIB_VTLS_CFILES =           \
+@@ -118,7 +118,10 @@ LIB_VTLS_CFILES =           \
    vtls/vtls_scache.c        \
    vtls/vtls_spack.c         \
    vtls/wolfssl.c            \
@@ -348,7 +348,7 @@ index d48a2b977e..b3b7d20c44 100644
  
  LIB_VTLS_HFILES =           \
    vtls/apple.h              \
-@@ -139,7 +142,10 @@ LIB_VTLS_HFILES =           \
+@@ -137,7 +140,10 @@ LIB_VTLS_HFILES =           \
    vtls/vtls_scache.h        \
    vtls/vtls_spack.h         \
    vtls/wolfssl.h            \
@@ -361,7 +361,7 @@ index d48a2b977e..b3b7d20c44 100644
  LIB_VQUIC_CFILES =          \
    vquic/capsule.c           \
 diff --git a/deps/curl/lib/curl_addrinfo.c b/deps/curl/lib/curl_addrinfo.c
-index d578ab7275..530e7c0962 100644
+index 5e9c0e0dcc..ba2663b99d 100644
 --- a/deps/curl/lib/curl_addrinfo.c
 +++ b/deps/curl/lib/curl_addrinfo.c
 @@ -40,8 +40,12 @@
@@ -379,7 +379,7 @@ index d578ab7275..530e7c0962 100644
  #endif
  
  #include <stddef.h>  /* for offsetof() */
-@@ -94,6 +98,16 @@ struct Curl_addrinfo *Curl_addrinfo_get(struct Curl_addrinfo *ai,
+@@ -95,6 +99,16 @@ struct Curl_addrinfo *Curl_addrinfo_get(struct Curl_addrinfo *ai,
    return NULL;
  }
  
@@ -396,7 +396,7 @@ index d578ab7275..530e7c0962 100644
  #ifdef HAVE_GETADDRINFO
  /*
   * Curl_getaddrinfo_ex()
-@@ -108,6 +122,17 @@ struct Curl_addrinfo *Curl_addrinfo_get(struct Curl_addrinfo *ai,
+@@ -109,6 +123,17 @@ struct Curl_addrinfo *Curl_addrinfo_get(struct Curl_addrinfo *ai,
   * There should be no single call to system's getaddrinfo() in the
   * whole library, any such call should be 'routed' through this one.
   */
@@ -414,7 +414,7 @@ index d578ab7275..530e7c0962 100644
  int Curl_getaddrinfo_ex(const char *nodename,
                          const char *servname,
                          const struct addrinfo *hints,
-@@ -120,10 +145,37 @@ int Curl_getaddrinfo_ex(const char *nodename,
+@@ -121,10 +146,37 @@ int Curl_getaddrinfo_ex(const char *nodename,
    struct Curl_addrinfo *ca;
    size_t ss_size;
    int error;
@@ -453,10 +453,10 @@ index d578ab7275..530e7c0962 100644
      return error;
  
 diff --git a/deps/curl/lib/setopt.c b/deps/curl/lib/setopt.c
-index dff8a6dc12..df0b3f10a9 100644
+index 8c452f3cde..170f28eebb 100644
 --- a/deps/curl/lib/setopt.c
 +++ b/deps/curl/lib/setopt.c
-@@ -1249,6 +1249,55 @@ static CURLcode setopt_long_misc(struct Curl_easy *data, CURLoption option,
+@@ -1250,6 +1250,55 @@ static CURLcode setopt_long_misc(struct Curl_easy *data, CURLoption option,
        (CURLGSSAPI_DELEGATION_POLICY_FLAG | CURLGSSAPI_DELEGATION_FLAG);
      break;
  #endif
@@ -513,7 +513,7 @@ index dff8a6dc12..df0b3f10a9 100644
      return CURLE_UNKNOWN_OPTION;
    }
 diff --git a/deps/curl/lib/vtls/openssl.c b/deps/curl/lib/vtls/openssl.c
-index 7bb7a8c50e..ddf0403df3 100644
+index 9e024adf56..8899313b78 100644
 --- a/deps/curl/lib/vtls/openssl.c
 +++ b/deps/curl/lib/vtls/openssl.c
 @@ -52,6 +52,8 @@
@@ -565,7 +565,7 @@ index 7bb7a8c50e..ddf0403df3 100644
  #ifdef HAVE_OPENSSL3
  #define HAVE_EVP_PKEY_GET_PARAMS 1
  #endif
-@@ -1637,12 +1672,20 @@ static int ossl_init(void)
+@@ -1643,12 +1678,20 @@ static int ossl_init(void)
    Curl_tls_keylog_open();
  #endif
  
@@ -586,7 +586,7 @@ index 7bb7a8c50e..ddf0403df3 100644
  #ifndef HAVE_KEYLOG_UPSTREAM
    Curl_tls_keylog_close();
  #endif
-@@ -3339,6 +3382,19 @@ CURLcode Curl_ssl_setup_x509_store(struct Curl_cfilter *cf,
+@@ -3338,6 +3381,19 @@ CURLcode Curl_ssl_setup_x509_store(struct Curl_cfilter *cf,
    if(cached_store && cache_criteria_met && X509_STORE_up_ref(cached_store)) {
      SSL_CTX_set_cert_store(octx->ssl_ctx, cached_store);
      octx->store_is_empty = is_empty;
@@ -606,7 +606,7 @@ index 7bb7a8c50e..ddf0403df3 100644
    }
    else {
      X509_STORE *store = SSL_CTX_get_cert_store(octx->ssl_ctx);
-@@ -3347,6 +3403,18 @@ CURLcode Curl_ssl_setup_x509_store(struct Curl_cfilter *cf,
+@@ -3346,6 +3402,18 @@ CURLcode Curl_ssl_setup_x509_store(struct Curl_cfilter *cf,
      if(result == CURLE_OK && cache_criteria_met) {
        ossl_set_cached_x509_store(cf, data, store, (bool)octx->store_is_empty);
      }
@@ -625,7 +625,7 @@ index 7bb7a8c50e..ddf0403df3 100644
    }
  
    ERR_pop_to_mark();
-@@ -4450,8 +4518,7 @@ static CURLcode ossl_pkp_pin_peer_pubkey(struct Curl_easy *data, X509 *cert,
+@@ -4474,8 +4542,7 @@ static CURLcode ossl_pkp_pin_peer_pubkey(struct Curl_easy *data, X509 *cert,
  }
  
  #ifdef CURLVERBOSE
@@ -635,7 +635,7 @@ index 7bb7a8c50e..ddf0403df3 100644
  static void infof_certstack(struct Curl_easy *data, const SSL *ssl)
  {
    STACK_OF(X509) *certstack;
-@@ -4819,6 +4886,53 @@ CURLcode Curl_ossl_check_peer_cert(struct Curl_cfilter *cf,
+@@ -4833,6 +4900,53 @@ CURLcode Curl_ossl_check_peer_cert(struct Curl_cfilter *cf,
    infof_certstack(data, octx->ssl);
  #endif
  
@@ -690,10 +690,10 @@ index 7bb7a8c50e..ddf0403df3 100644
      result = ossl_verifyhost(data, conn, peer, server_cert);
      if(result)
 diff --git a/deps/curl/lib/vtls/vtls_config.c b/deps/curl/lib/vtls/vtls_config.c
-index aae321227d..de0a064c08 100644
+index 339e7996d2..40b6be79f4 100644
 --- a/deps/curl/lib/vtls/vtls_config.c
 +++ b/deps/curl/lib/vtls/vtls_config.c
-@@ -150,6 +150,16 @@ static bool match_ssl_primary_config(struct Curl_easy *data,
+@@ -151,6 +151,16 @@ static bool match_ssl_primary_config(struct Curl_easy *data,
       (c1->verifyhost == c2->verifyhost) &&
       (c1->verifystatus == c2->verifystatus) &&
       (c1->auto_client_cert == c2->auto_client_cert) &&
@@ -710,7 +710,7 @@ index aae321227d..de0a064c08 100644
  #ifdef USE_ECH
       (c1->ech == c2->ech) &&
       Curl_safecmp(c1->ech_config, c2->ech_config) &&
-@@ -213,6 +223,16 @@ static bool clone_ssl_primary_config(struct ssl_filter_config *source,
+@@ -215,6 +225,16 @@ static bool clone_ssl_primary_config(struct ssl_filter_config *source,
    dest->no_partialchain = source->no_partialchain;
    dest->no_revoke = source->no_revoke;
    dest->revoke_best_effort = source->revoke_best_effort;
@@ -727,7 +727,7 @@ index aae321227d..de0a064c08 100644
  
    CLONE_BLOB(cert_blob);
    CLONE_BLOB(ca_info_blob);
-@@ -260,6 +280,16 @@ ssl_easy_config_compl_options(struct Curl_peer *origin,
+@@ -262,6 +282,16 @@ ssl_easy_config_compl_options(struct Curl_peer *origin,
    primary->no_partialchain = !!(options & CURLSSLOPT_NO_PARTIALCHAIN);
    primary->no_revoke = !!(options & CURLSSLOPT_NO_REVOKE);
    primary->revoke_best_effort = !!(options & CURLSSLOPT_REVOKE_BEST_EFFORT);
@@ -744,7 +744,7 @@ index aae321227d..de0a064c08 100644
  }
  
  static char *ssl_easy_steal(struct Curl_easy *data, enum dupstring id)
-@@ -470,5 +500,15 @@ void Curl_ssl_conn_config_update(struct Curl_easy *data, bool for_proxy)
+@@ -475,5 +505,15 @@ void Curl_ssl_conn_config_update(struct Curl_easy *data, bool for_proxy)
  #ifdef USE_ECH
      dest->ech = src->ech;
  #endif
